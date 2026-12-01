@@ -35,13 +35,13 @@ A personal portfolio for **RJRYT**, a MERN stack developer who builds things tha
 
 ## Unique stuff (the bits I'm actually proud of)
 
-| Feature | Why it matters |
-|---------|---------------|
-| **Route prerendering** | `scripts/prerender.jsx` SSR-renders every blog post, project, and redirect route at build time. Static HTML with client-side hydration. Best of both worlds. |
-| **Schema.org JSON-LD** | Every page ships with structured data (WebSite, Person, SoftwareSourceCode, BreadcrumbList). Googlebot gets a warm hug. |
-| **Custom cursor + view transitions** | Mouse-following cursor with spring physics, plus theme-toggle view transitions using the View Transition API. Fancy, but optional. |
-| **Related content engine** | Projects and blog posts suggest related content by shared technologies/tags and recency. Keeps people clicking. |
-| **Filterable project archive** | Search by title/tech/category, filter by status, sort by date/title. Built without a backend because I hate databases on weekends. |
+| Feature                              | Why it matters                                                                                                                                               |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Route prerendering**               | `scripts/prerender.jsx` SSR-renders every blog post, project, and redirect route at build time. Static HTML with client-side hydration. Best of both worlds. |
+| **Schema.org JSON-LD**               | Every page ships with structured data (WebSite, Person, SoftwareSourceCode, BreadcrumbList). Googlebot gets a warm hug.                                      |
+| **Custom cursor + view transitions** | Mouse-following cursor with spring physics, plus theme-toggle view transitions using the View Transition API. Fancy, but optional.                           |
+| **Related content engine**           | Projects and blog posts suggest related content by shared technologies/tags and recency. Keeps people clicking.                                              |
+| **Filterable project archive**       | Search by title/tech/category, filter by status, sort by date/title. Built without a backend because I hate databases on weekends.                           |
 
 ## Tech stack (in case you're recruiting)
 

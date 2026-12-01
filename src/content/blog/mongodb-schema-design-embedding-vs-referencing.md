@@ -1,6 +1,6 @@
 ---
 title: "MongoDB Schema Design: Embedding vs Referencing — When to Use Each"
-date: "2026-12-01"
+date: "2026-11-20"
 tags: ["MongoDB", "Schema Design", "Database Design", "Node.js", "MERN Stack"]
 excerpt: "Learn when to embed documents and when to use references in MongoDB. Explore one-to-one, one-to-many, and many-to-many relationships with practical examples and production-ready schema design guidelines."
 image: "/images/blog/mongodb-schema-design-embedding-vs-referencing.png"

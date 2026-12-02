@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
   Mail,
@@ -21,7 +21,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { trackEvent } from "@/lib/analytics";
-import { getRecaptchaToken, isRecaptchaEnabled, loadRecaptcha } from "@/lib/recaptcha";
+import { getRecaptchaToken, isRecaptchaEnabled } from "@/lib/recaptcha";
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -33,14 +33,6 @@ const ContactSection = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [hasStartedForm, setHasStartedForm] = useState(false);
   const { toast } = useToast();
-
-  useEffect(() => {
-    if (isRecaptchaEnabled) {
-      loadRecaptcha().catch(() => {
-        console.warn("reCAPTCHA could not be loaded.");
-      });
-    }
-  }, []);
 
   const contactInfo = [
     {

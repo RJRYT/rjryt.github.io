@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { flushSync } from "react-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X, Moon, Sun } from "lucide-react";
@@ -111,6 +111,17 @@ const Navigation = () => {
     }
   });
   const [scrolled, setScrolled] = useState(false);
+  const logoClicks = useRef({ count: 0, last: 0 });
+
+  const handleLogoClick = () => {
+    const now = Date.now();
+    logoClicks.current.count = now - logoClicks.current.last < 1800 ? logoClicks.current.count + 1 : 1;
+    logoClicks.current.last = now;
+    if (logoClicks.current.count >= 5) {
+      logoClicks.current.count = 0;
+      window.dispatchEvent(new Event("rjryt:logo-secret"));
+    }
+  };
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
@@ -170,10 +181,25 @@ const Navigation = () => {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="text-2xl font-bold bg-gradient-to-r cursor-pointer from-primary to-accent bg-clip-text text-transparent"
+            whileHover={{ scale: 1.045 }}
+            whileTap={{ scale: 0.96 }}
+            className="flex items-center"
           >
-            <Link to="/">RJRYT OFFICIAL</Link>
+            <Link
+              to="/"
+              onClick={handleLogoClick}
+              className="group inline-flex items-center gap-2.5"
+              aria-label="RJRYT home"
+            >
+              <img
+                src="/logo-monocrome.svg"
+                alt="RJR — RJRYT"
+                className="brand-logo h-8 w-auto max-w-[80px] object-contain transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+              <span className="hidden sm:block border-l border-border pl-3 text-[18px] font-bold uppercase tracking-[.22em] text-muted-foreground bg-gradient-to-r cursor-pointer from-primary to-accent bg-clip-text text-transparent">
+                Portfolio
+              </span>
+            </Link>
           </motion.div>
 
           {/* Desktop Navigation */}

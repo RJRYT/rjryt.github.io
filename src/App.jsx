@@ -23,8 +23,9 @@ import GlobalSEO from "./components/SEO";
 import AutoScrollToTop from "./components/layout/AutoScrollToTop";
 import Analytics from "./components/Analytics";
 import RouteTransitions from "./components/layout/RouteTransitions";
+import IntroOverlay from "./components/layout/IntroOverlay";
 import CustomCursor from "./components/interactions/CustomCursor";
-import IntroLoader from "./components/loaders/IntroLoader";
+import GlobalInteractions from "./components/interactions/GlobalInteractions";
 
 const queryClient = new QueryClient();
 
@@ -61,18 +62,15 @@ const App = ({ isServer = false, location = "/", helmetContext = {} }) => {
   return (
     <QueryClientProvider client={queryClient}>
       <HelmetProvider context={helmetContext}>
-        {!isServer && (
-          <>
-            <IntroLoader />
-            <CustomCursor />
-          </>
-        )}
+        <CustomCursor />
         <TooltipProvider>
           <Toaster />
           <Sonner />
+          <IntroOverlay />
           <ConditionRouter>
+            <GlobalInteractions />
             <AutoScrollToTop />
-            {!isServer && <Analytics />}
+            <Analytics />
             <GlobalSEO />
             <RouteTransitions>
               <Route path="/" element={<Index />} />

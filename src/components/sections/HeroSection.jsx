@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
@@ -30,7 +30,16 @@ const HeroSection = () => {
     ry.set(0);
   };
 
-  const technologies = ["React", "Node.js", "MongoDB", "Express", "TypeScript", "AWS"];
+  const technologies = [
+    { name: "React", detail: "Building responsive, component-driven interfaces with thoughtful interaction and performance." },
+    { name: "Node.js", detail: "Designing dependable APIs, authentication flows, and real-time backend services." },
+    { name: "MongoDB", detail: "Modelling application data and shaping efficient queries for production workloads." },
+    { name: "Express", detail: "Connecting frontend experiences to clean, secure REST APIs and integrations." },
+    { name: "TypeScript", detail: "Keeping larger codebases predictable with explicit types and safer contracts." },
+    { name: "AWS", detail: "Deploying and operating applications with cloud infrastructure, storage, and delivery." },
+  ];
+  const [activeTechnology, setActiveTechnology] = useState("React");
+  const activeTechnologyDetail = technologies.find((item) => item.name === activeTechnology)?.detail;
   return (
     <section className="relative min-h-[92svh] flex items-center overflow-hidden px-4 pt-24 pb-16">
       <div className="absolute inset-0 portfolio-grid opacity-60" aria-hidden="true" />
@@ -113,15 +122,33 @@ const HeroSection = () => {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.48 }}
           >
-            {technologies.map((tech) => (
-              <span
-                key={tech}
-                className="text-xs sm:text-sm rounded-lg border border-border bg-card/55 px-3 py-2 text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
+            {technologies.map(({ name }) => (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={activeTechnology === name}
+                onClick={() => setActiveTechnology(name)}
+                className={`text-xs sm:text-sm rounded-lg border px-3 py-2 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                  activeTechnology === name
+                    ? "border-primary/55 bg-primary/10 text-primary shadow-sm shadow-primary/10"
+                    : "border-border bg-card/55 text-muted-foreground hover:text-primary hover:border-primary/40"
+                }`}
               >
-                {tech}
-              </span>
+                {name}
+              </button>
             ))}
           </motion.div>
+          <motion.p
+            key={activeTechnology}
+            initial={reduce ? false : { opacity: 0, y: 5 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reduce ? 0 : 0.22 }}
+            aria-live="polite"
+            className="mx-auto lg:mx-0 mt-3 min-h-10 max-w-xl text-xs sm:text-sm leading-relaxed text-muted-foreground"
+          >
+            <span className="font-semibold text-foreground">{activeTechnology}</span>
+            {" — "}{activeTechnologyDetail}
+          </motion.p>
         </div>
 
         <PixelReveal className="mx-auto w-full max-w-[520px] hidden sm:block">

@@ -4,7 +4,6 @@ import {
   ArrowRight,
   ArrowUp,
   ArrowUpRight,
-  Code2,
   Github,
   Heart,
   Instagram,
@@ -91,8 +90,12 @@ const Footer = () => {
         <div className="grid gap-12 border-b border-border/80 pb-12 md:grid-cols-[1.4fr_.8fr_.8fr] md:gap-8">
           <div>
             <Link to="/" className="inline-flex items-center gap-3" aria-label="RJRYT home">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-lg shadow-primary/15">
-                <Code2 size={21} />
+              <span className="grid h-11 w-11 place-items-center rounded-xl border bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-lg shadow-primary/25">
+                <img
+                  src="/logo-monocrome.svg"
+                  alt=""
+                  className="h-8 w-8 object-contain brand-logo"
+                />
               </span>
               <span>
                 <span className="block text-lg font-black tracking-[.16em] text-foreground">

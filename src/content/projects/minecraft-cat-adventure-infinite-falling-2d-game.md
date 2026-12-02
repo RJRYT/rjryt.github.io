@@ -7,7 +7,7 @@ status: "Active"
 github: ""
 live: "https://www.youtube.com/channel/UCHbfnbCUy3eKoIDmln6jnnw"
 image: "/images/projects/minecraft-cat-adventure.png"
-featured: false
+featured: true
 date: "2026-02-28"
 ---
 

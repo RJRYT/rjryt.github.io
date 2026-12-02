@@ -7,7 +7,7 @@ status: "Completed"
 github: "https://github.com/RJRYT/rjryt.github.io"
 live: "https://rjryt.com/"
 image: "/images/projects/rjryt-portfolio.png"
-featured: true
+featured: false
 date: "2025-08-23"
 ---
 

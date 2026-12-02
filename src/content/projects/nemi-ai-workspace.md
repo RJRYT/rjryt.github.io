@@ -7,7 +7,7 @@ status: "Maintained"
 github: "https://github.com/RJRYT/aichatuiv3"
 live: ""
 image: "/images/projects/nemi-ai-workspace.png"
-featured: false
+featured: true
 date: "2026-11-05"
 ---
 

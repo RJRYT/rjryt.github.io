@@ -7,7 +7,7 @@ status: "Completed"
 github: "https://github.com/RJRYT/QuillMD"
 live: "https://quillmd.netlify.app/"
 image: "/images/projects/quillmd.png"
-featured: true
+featured: false
 date: "2025-08-19"
 ---
 

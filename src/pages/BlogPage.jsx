@@ -11,6 +11,8 @@ import {
   Code2,
   Search,
   Sparkles,
+  ChevronDown,
+  ChevronUp,
   Tag,
   X,
 } from "lucide-react";
@@ -30,9 +32,30 @@ const BlogPage = () => {
   const [searchParams] = useSearchParams();
   const [searchTerm, setSearchTerm] = useState(searchParams.get("search") || "");
   const [selectedTag, setSelectedTag] = useState("");
+  const [showAllTopics, setShowAllTopics] = useState(false);
+  const [topicSearch, setTopicSearch] = useState("");
 
   const posts = useMemo(() => getAllPosts(), []);
   const allTags = useMemo(() => getAllTags(), []);
+
+  const popularTags = useMemo(() => {
+    const counts = posts.reduce((map, post) => {
+      (post.tags || []).forEach((tag) => {
+        map.set(tag, (map.get(tag) || 0) + 1);
+      });
+      return map;
+    }, new Map());
+
+    return [...allTags]
+      .sort((a, b) => (counts.get(b) || 0) - (counts.get(a) || 0) || a.localeCompare(b))
+      .slice(0, 8);
+  }, [posts, allTags]);
+
+  const matchingTopics = useMemo(() => {
+    const query = topicSearch.trim().toLowerCase();
+
+    return allTags.filter((tag) => !query || tag.toLowerCase().includes(query));
+  }, [allTags, topicSearch]);
 
   useEffect(() => {
     setSearchTerm(searchParams.get("search") || "");
@@ -238,29 +261,92 @@ const BlogPage = () => {
                   />
                 </label>
 
-                <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border/60 pt-4">
-                  <span className="mr-1 text-xs font-semibold text-muted-foreground">Topics</span>
-                  <TopicChip active={!selectedTag} onClick={() => setSelectedTag("")}>
-                    All topics
-                  </TopicChip>
-                  {allTags.map((tag) => (
-                    <TopicChip
-                      key={tag}
-                      active={selectedTag === tag}
-                      onClick={() => setSelectedTag(selectedTag === tag ? "" : tag)}
-                    >
-                      {tag}
+                <div className="mt-3 border-t border-border/60 pt-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="mr-1 text-xs font-semibold text-muted-foreground">Topics</span>
+
+                    <TopicChip active={!selectedTag} onClick={() => setSelectedTag("")}>
+                      All topics
                     </TopicChip>
-                  ))}
-                  {hasFilters && (
+
+                    {[
+                      ...new Set([
+                        ...popularTags,
+                        ...(selectedTag && !popularTags.includes(selectedTag) ? [selectedTag] : []),
+                      ]),
+                    ].map((tag) => (
+                      <TopicChip
+                        key={tag}
+                        active={selectedTag === tag}
+                        onClick={() => setSelectedTag(selectedTag === tag ? "" : tag)}
+                      >
+                        {tag}
+                      </TopicChip>
+                    ))}
+
                     <button
                       type="button"
-                      onClick={clearFilters}
-                      className="ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-muted-foreground transition hover:bg-destructive/10 hover:text-destructive"
+                      onClick={() => setShowAllTopics((value) => !value)}
+                      aria-expanded={showAllTopics}
+                      aria-controls="all-blog-topics"
+                      className="inline-flex items-center gap-1 rounded-full border border-border/70 px-3 py-1.5 text-xs font-semibold transition hover:border-primary/40 hover:bg-primary/5"
                     >
-                      <X size={13} />
-                      Clear
+                      {showAllTopics ? "Hide topics" : `More topics (${allTags.length})`}
+
+                      {showAllTopics ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
                     </button>
+
+                    {hasFilters && (
+                      <button
+                        type="button"
+                        onClick={clearFilters}
+                        className="ml-auto inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-muted-foreground transition hover:bg-destructive/10 hover:text-destructive"
+                      >
+                        <X size={13} />
+                        Clear
+                      </button>
+                    )}
+                  </div>
+
+                  {showAllTopics && (
+                    <div
+                      id="all-blog-topics"
+                      className="mt-3 rounded-xl border border-border/70 bg-background/60 p-3"
+                    >
+                      <label className="relative mb-3 block">
+                        <Search
+                          size={14}
+                          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                        />
+
+                        <Input
+                          type="search"
+                          value={topicSearch}
+                          onChange={(event) => setTopicSearch(event.target.value)}
+                          placeholder="Find a topic..."
+                          aria-label="Find a topic"
+                          className="h-9 border-border/70 bg-card/70 pl-9 text-xs"
+                        />
+                      </label>
+
+                      <div className="flex max-h-48 flex-wrap gap-2 overflow-y-auto pr-1">
+                        {matchingTopics.length > 0 ? (
+                          matchingTopics.map((tag) => (
+                            <TopicChip
+                              key={tag}
+                              active={selectedTag === tag}
+                              onClick={() => setSelectedTag(selectedTag === tag ? "" : tag)}
+                            >
+                              {tag}
+                            </TopicChip>
+                          ))
+                        ) : (
+                          <p className="px-1 py-2 text-xs text-muted-foreground">
+                            No topics match "{topicSearch}".
+                          </p>
+                        )}
+                      </div>
+                    </div>
                   )}
                 </div>
               </div>

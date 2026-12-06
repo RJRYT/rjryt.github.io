@@ -44,7 +44,7 @@ const ContactSection = () => {
     {
       icon: MapPin,
       label: "Address",
-      value: "Thiruvananthapuram, Kerala",
+      value: "India",
       color: "from-green-500 to-green-600",
     },
     {

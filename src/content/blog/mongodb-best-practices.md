@@ -99,7 +99,7 @@ Example:
   name: "John Doe",
   email: "john@example.com",
   address: {
-    city: "Thiruvananthapuram",
+    city: "Kochi",
     country: "India"
   }
 }

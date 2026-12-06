@@ -48,7 +48,7 @@ const posts = readMarkdownEntries(BLOG_DIR);
 const lines = [
   "# RJRYT Official",
   "",
-  "> Official portfolio of Robin Jr, known online as RJRYT, a MERN stack and full-stack web developer based in Kerala, India.",
+  "> Official portfolio of Robin Jr, known online as RJRYT, a MERN stack and full-stack web developer based in India.",
   "",
   `Canonical website: ${SITE_URL}/`,
   "",

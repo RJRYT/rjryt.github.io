@@ -283,12 +283,12 @@ Consider a user with a small number of saved addresses.
 ```javascript
 {
   _id: ObjectId("65f123456789abcdef123456"),
-  name: "Robin",
+  name: "John",
 
   addresses: [
     {
       label: "Home",
-      city: "Thiruvananthapuram",
+      city: "kollam",
       state: "Kerala",
       country: "India"
     },

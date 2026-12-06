@@ -172,8 +172,7 @@ const Footer = () => {
 
         <div className="flex flex-col gap-4 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p className="inline-flex items-center gap-1.5">
-            © {currentYear} RJRYT · Made with <Heart size={13} className="text-rose-500" /> in
-            Kerala, India
+            © {currentYear} RJRYT · Made with <Heart size={13} className="text-rose-500" /> and a cup of coffee.
           </p>
           <div className="flex items-center justify-between gap-5 sm:justify-end">
             <span>React · Vite · Tailwind</span>

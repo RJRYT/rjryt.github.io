@@ -102,14 +102,19 @@ const ThemeToggle = ({ theme, onClick }) => {
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "dark";
+  const [theme, setTheme] = useState("dark");
+
+  // Hydration parity: the server always renders theme="dark". Read the saved
+  // preference from localStorage only after the client hydrates, so the initial
+  // render matches the server HTML (avoids React hydration mismatch #418).
+  useEffect(() => {
+    let savedTheme = "dark";
     try {
-      return localStorage.getItem("theme") || "dark";
-    } catch {
-      return "dark";
-    }
-  });
+      savedTheme = localStorage.getItem("theme") || "dark";
+    } catch {}
+    setTheme(savedTheme);
+  }, []);
+
   const [scrolled, setScrolled] = useState(false);
   const logoClicks = useRef({ count: 0, last: 0 });
 

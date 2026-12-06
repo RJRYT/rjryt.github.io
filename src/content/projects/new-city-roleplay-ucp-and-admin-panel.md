@@ -4,7 +4,7 @@ description: "A modern, installable user control panel and admin dashboard for t
 technologies: ["React", "Tailwind CSS", "Vite", "Node.js", "Express.js", "MySQL", "Discord OAuth", "Web Push"]
 category: "SAMP"
 status: "Completed"
-github: ""
+github: "https://github.com/RJRYT/NcrpUcp"
 live: "https://newcityrp.co.in"
 image: "/images/projects/ncrp-ucp.png"
 featured: false

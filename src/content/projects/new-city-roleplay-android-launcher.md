@@ -4,7 +4,7 @@ description: "An Android launcher app for New City Roleplay that manages game do
 technologies: ["Java/Kotlin", "Android SDK", "NDK"]
 category: "SAMP"
 status: "Completed"
-github: ""
+github: "https://github.com/RJRYT/NewCityRP-Apk"
 live: ""
 image: "/images/projects/ncrp-launcher.png"
 featured: false

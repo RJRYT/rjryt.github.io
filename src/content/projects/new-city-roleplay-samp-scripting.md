@@ -4,7 +4,7 @@ description: "A full-featured San Andreas Multiplayer (SA-MP) roleplay gamemode 
 technologies: ["Pawn (SAMP)", "MySQL", "sscanf", "streamer", "sampctl"]
 category: "SAMP"
 status: "Completed"
-github: ""
+github: "https://github.com/RJRYT/NewCityRP"
 live: ""
 image: "/images/projects/ncrp-banner.png"
 featured: false

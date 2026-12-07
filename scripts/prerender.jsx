@@ -14,6 +14,9 @@ const STATIC_ROUTES = [
   "/team",
   "/contact",
   "/blog",
+  "/games",
+  "/games/debug-adventure",
+  "/games/react-quiz",
 ];
 
 // Content sources

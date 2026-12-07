@@ -34,6 +34,14 @@ const linkGroups = [
       { name: "Contact", href: "/contact" },
     ],
   },
+  {
+    title: "Playground",
+    links: [
+      { name: "Games Hub", href: "/games" },
+      { name: "Debug Adventure", href: "/games/debug-adventure" },
+      { name: "React Quiz", href: "/games/react-quiz" },
+    ],
+  },
 ];
 
 const socialLinks = [
@@ -87,7 +95,7 @@ const Footer = () => {
           </div>
         </motion.section>
 
-        <div className="grid gap-12 border-b border-border/80 pb-12 md:grid-cols-[1.4fr_.8fr_.8fr] md:gap-8">
+        <div className="grid gap-12 border-b border-border/80 pb-12 md:grid-cols-[1.35fr_.7fr_.7fr_.8fr] md:gap-8">
           <div>
             <Link to="/" className="inline-flex items-center gap-3" aria-label="RJRYT home">
               <span className="grid h-11 w-11 place-items-center rounded-xl border bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-lg shadow-primary/25">
@@ -172,7 +180,8 @@ const Footer = () => {
 
         <div className="flex flex-col gap-4 pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p className="inline-flex items-center gap-1.5">
-            © {currentYear} RJRYT · Made with <Heart size={13} className="text-rose-500" /> and a cup of coffee.
+            © {currentYear} RJRYT · Made with <Heart size={13} className="text-rose-500" /> and a
+            cup of coffee.
           </p>
           <div className="flex items-center justify-between gap-5 sm:justify-end">
             <span>React · Vite · Tailwind</span>

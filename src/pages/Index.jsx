@@ -8,6 +8,7 @@ import ContactSection from "@/components/sections/ContactSection";
 import FeaturedProjectsSection from "@/components/sections/FeaturedProjectsSection";
 import ServicesPreviewSection from "@/components/sections/ServicesPreviewSection";
 import FeaturedBlogSection from "@/components/sections/FeaturedBlogSection";
+import GamesPreviewSection from "@/components/sections/GamesPreviewSection";
 import Footer from "@/components/layout/Footer";
 import ScrollToTop from "@/components/layout/ScrollToTop";
 
@@ -103,6 +104,7 @@ const Index = () => {
           <SkillsSection />
           <FeaturedProjectsSection />
           <FeaturedBlogSection />
+          <GamesPreviewSection />
           <ContactSection />
         </main>
 

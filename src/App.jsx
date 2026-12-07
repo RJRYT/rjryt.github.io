@@ -19,6 +19,9 @@ import RedirectPage from "./pages/RedirectPage";
 import NotFound from "./pages/NotFound";
 import Team from "./pages/Team";
 import ErrorPage from "./pages/ErrorPage";
+import Games from "./pages/Games";
+import DebugAdventure from "./components/games/DebugAdventure";
+import ReactQuiz from "./components/games/ReactQuiz";
 import GlobalSEO from "./components/SEO";
 import AutoScrollToTop from "./components/layout/AutoScrollToTop";
 import Analytics from "./components/Analytics";
@@ -87,6 +90,9 @@ const App = ({ isServer = false, location = "/", helmetContext = {} }) => {
               <Route path="/projects/:slug" element={<ProjectDetail />} />
               <Route path="/r/:key" element={<RedirectPage />} />
               <Route path="/error" element={<ErrorPage />} />
+              <Route path="/games" element={<Games />} />
+              <Route path="/games/debug-adventure" element={<DebugAdventure />} />
+              <Route path="/games/react-quiz" element={<ReactQuiz />} />
               <Route path="*" element={<NotFound />} />
             </RouteTransitions>
           </ConditionRouter>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { flushSync } from "react-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Menu, X, Moon, Sun } from "lucide-react";
@@ -116,17 +116,6 @@ const Navigation = () => {
   }, []);
 
   const [scrolled, setScrolled] = useState(false);
-  const logoClicks = useRef({ count: 0, last: 0 });
-
-  const handleLogoClick = () => {
-    const now = Date.now();
-    logoClicks.current.count = now - logoClicks.current.last < 1800 ? logoClicks.current.count + 1 : 1;
-    logoClicks.current.last = now;
-    if (logoClicks.current.count >= 5) {
-      logoClicks.current.count = 0;
-      window.dispatchEvent(new Event("rjryt:logo-secret"));
-    }
-  };
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
@@ -166,6 +155,7 @@ const Navigation = () => {
     { name: "Skills", href: "/skills" },
     { name: "Projects", href: "/projects" },
     { name: "Blog", href: "/blog" },
+    { name: "Games", href: "/games" },
     { name: "Contact", href: "/contact" },
   ];
 
@@ -190,12 +180,7 @@ const Navigation = () => {
             whileTap={{ scale: 0.96 }}
             className="flex items-center"
           >
-            <Link
-              to="/"
-              onClick={handleLogoClick}
-              className="group inline-flex items-center gap-2.5"
-              aria-label="RJRYT home"
-            >
+            <Link to="/" className="group inline-flex items-center gap-2.5" aria-label="RJRYT home">
               <img
                 src="/logo-monocrome.svg"
                 alt="RJR — RJRYT"
@@ -208,7 +193,7 @@ const Navigation = () => {
           </motion.div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center md:space-x-5 lg:space-x-7">
             {navigation.map((item) => (
               <motion.div
                 key={item.name}

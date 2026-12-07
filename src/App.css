@@ -964,14 +964,6 @@ html.theme-transition-fallback body {
 }
 
 
-/* Portfolio interaction polish */
-.developer-mode-toast { position: fixed; top: 82px; left: 50%; z-index: 100; display: flex; align-items: center; gap: 9px; max-width: calc(100vw - 28px); padding: 11px 14px; border: 1px solid hsl(var(--primary) / .35); border-radius: 12px; background: hsl(var(--card) / .96); color: hsl(var(--foreground)); font-size: 12px; box-shadow: 0 12px 36px hsl(0 0% 0% / .2); backdrop-filter: blur(16px); transform: translateX(-50%); animation: developer-toast-in .35s cubic-bezier(.2,.8,.2,1) both; }
-.developer-mode-toast button { display: grid; place-items: center; margin-left: 4px; color: hsl(var(--muted-foreground)); }
-.developer-mode-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px hsl(142 70% 45% / .13); }
-@keyframes developer-toast-in { from { opacity: 0; transform: translate(-50%, -8px); } to { opacity: 1; transform: translate(-50%, 0); } }
-
-@media (prefers-reduced-motion: reduce) { .developer-mode-toast { animation: none !important; transition: none !important; } }
-
 html.dark .brand-logo { filter: invert(1); }
 html.light .brand-logo { filter: none; }
 
